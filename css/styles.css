@@ -1,0 +1,148 @@
+/* 1. Variables et socle */
+@font-face {
+  font-family: Postoni;
+  src: url("../assets/PostoniWide-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Franklin;
+  src: url("../assets/ITC_Franklin-Light.woff2") format("woff2");
+  font-weight: 300 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Franklin;
+  src: url("../assets/ITC_Franklin-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --accent: #20548d;
+  --accent-dark: #173d67;
+  --ink: #111;
+  --brand-blue: #166dfc;
+  --muted: #53595f;
+  --paper: #fff;
+  --chart-paper: #f5f7fa;
+  --rule: #d4d8dd;
+  --display: Postoni, Georgia, "Times New Roman", serif;
+  --body: Georgia, "Times New Roman", serif;
+  --ui: Franklin, Arial, sans-serif;
+  --gutter: clamp(1rem, 4vw, 3.75rem);
+  --page: 75rem;
+  --column: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.5 var(--ui); }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid #165187; outline-offset: 4px; }
+:target { scroll-margin-top: 1rem; }
+.page { max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.skip-link {
+  position: absolute; z-index: 2; inset: .5rem auto auto .5rem;
+  padding: .75rem; background: var(--paper); transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+h1, h2, h3 { margin: 0; line-height: 1.03; text-wrap: balance; overflow-wrap: anywhere; }
+
+/* 2. Manchette et navigation */
+.masthead { border-bottom: 1px solid var(--rule); }
+
+/* Les colonnes latérales de même largeur centrent le logo indépendamment des commandes. */
+.masthead__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 3.6875rem;
+  padding-inline: 1rem;
+}
+.masthead__contents {
+  display: grid; place-items: center; justify-self: start;
+  min-width: 2.25rem; min-height: 2.75rem;
+}
+.masthead__name {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 2.75rem; text-decoration: none;
+}
+.masthead__name img { display: block; width: 11.75rem; height: auto; }
+.masthead__name span { font: italic .8125rem/.875rem var(--body); }
+.masthead__links { display: flex; align-items: center; justify-self: end; gap: .5rem; }
+.masthead__links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 700; line-height: 1; text-decoration: none;
+}
+.masthead__links a:hover { text-decoration: underline; }
+.masthead__data { padding: .5rem 1rem; border-radius: 2rem; background: var(--brand-blue); color: #fff; }
+.masthead__data:hover { background: #0b56d0; color: #fff; }
+.masthead__sources { min-height: 2.75rem; padding-inline: 1rem; white-space: nowrap; }
+
+/* 3. Article */
+/* La même largeur aligne le titre, la photo et le texte sur un seul bord. */
+.column { width: 100%; max-width: var(--column); margin-inline: auto; }
+.lead { padding-top: clamp(1.75rem, 6vw, 3rem); }
+.rubric { margin: 0 0 2rem 0; font-size: 1.25rem; line-height: 1.625rem; font-weight: 700; }
+.lead h1 { font: 700 clamp(2rem, 5vw, 3rem)/1.1 var(--display); letter-spacing: -.035em; }
+.article-deck { margin-block: .5rem; font: 1.25rem/1.25 var(--ui); }
+.publication-date { margin-block: 1rem; color: var(--muted); font-size: .875rem; }
+.story > .byline { margin-block: 0 1rem; font: 1rem/1.4 var(--ui); }
+.hero img { display: block; width: 100%; height: auto; background: #352821; color: var(--paper); }
+.story { margin-top: 1.9rem; }
+.story > p, .story-section > p { max-width: 65ch; font: 1.15rem/1.7 var(--body); }
+.story-section { margin-top: clamp(2rem, 5vw, 3.5rem); padding-top: 1rem; border-top: 1px solid var(--rule); }
+.story-section > h2, .sources h2 { font: 700 clamp(1.6rem, 4vw, 2.25rem)/1.12 var(--display); }
+
+/* 4. Graphiques, légendes et commandes */
+.chart { padding: clamp(.85rem, 3vw, 1.65rem); background: var(--chart-paper); border-top: 4px solid var(--accent); }
+.chart h3 { font: 900 clamp(1.4rem, 3vw, 2.15rem)/1 var(--display); }
+.chart-heading p { margin: .35rem 0 .85rem; color: var(--muted); font-size: .86rem; }
+/* Le conteneur fixe la hauteur visuelle. JS adapte le bitmap du canvas à la densité de l’écran. */
+.trend { position: relative; height: clamp(12.5rem, 37vw, 19rem); margin-top: .4rem; }
+.basket-period { display: grid; grid-template-columns: minmax(0, auto) auto; justify-content: start; align-items: center; gap: .65rem; margin: .35rem 0 .85rem; }
+.basket-period p { margin: 0; }
+.basket-period select { min-height: 2rem; padding: .3rem .65rem; border: 1px solid var(--muted);
+  border-radius: 0; background: var(--paper); color: var(--ink); font: 0.8rem var(--ui);
+}
+.basket-period select:hover { border-color: var(--accent-dark); }
+.basket-plot { width: min(100%, 20rem); height: clamp(12.5rem, 35vw, 14rem); margin-inline: auto; }
+.basket-plot.is-expanded { width: min(100%, 31rem); }
+.trend-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .85rem;
+  list-style: none; margin: .5rem 0 0; padding: 0; color: var(--muted); font-size: .8rem;
+}
+.trend-legend li { display: inline-flex; align-items: center; gap: .35rem; }
+.trend-legend li::before { content: ""; width: 1rem; height: .2rem; background: var(--line-color); }
+.trend-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.trend-controls button {
+  padding: .5rem .85rem; border: 1px solid var(--muted);
+  background: var(--paper); color: var(--ink); font: inherit; cursor: pointer;
+}
+.trend-controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* 5. Sources et pied de page */
+.sources { margin-block: 3rem; padding-block: 1rem; border-top: 1px solid var(--rule); }
+.sources p { color: var(--muted); }
+.sources ul { padding-inline-start: 1.2rem; }
+.sources a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.publication-footer { width: min(90%, 72rem); margin: 0 auto; border-top: 1px solid var(--ink); }
+.publication-footer__inner { padding-top: 1.5rem; }
+.publication-footer__logo { display: inline-block; }
+.publication-footer__logo img { display: block; width: 11.75rem; height: auto; }
+.publication-footer a { text-decoration: none; }
+.publication-footer a:hover { text-decoration: underline; }
+.publication-footer__credit { margin: .75rem 0 0; padding-block: .75rem; border-top: 1px solid var(--rule); font-size: .875rem; }
+
+/* 6. Lecture sur petit écran */
+@media (max-width: 44rem) {
+  .masthead__links .masthead__data { display: none; }
+  .masthead__links .masthead__sources { font-size: .81rem; padding-inline: .25rem; }
+  }
+@media (max-width: 24rem) {
+  .masthead__inner { padding-inline: .65rem; }
+  .masthead__name img { width: 9.5rem; }
+  .masthead__name span { font-size: .7rem; }
+}

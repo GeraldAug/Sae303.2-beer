@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beer Nation? The British Pint at Home and Away</title>
+  <link rel="preload" href="assets/ITC_Franklin-Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="data/home-drinks-history.js" defer></script>
+  <script src="data/outside-drinks.js" defer></script>
+  <script src="js/gsap.min.js" defer></script>
+  <script src="js/basket-glasses.js" defer></script>
+  <script src="js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <header class="masthead" id="top">
+    <nav class="masthead__inner" aria-label="Primary">
+      <a class="masthead__contents" href="#at-home" aria-label="Go to the charts">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M7 3H2v1h5zm2 9H2v1h7zM2 7.5h4v1H2zm9.561 1.126a2.333 2.333 0 1 0-1.596-4.385 2.333 2.333 0 0 0 1.596 4.385m2.335-3.332a3.334 3.334 0 0 1-1.585 4.093l1.15 3.16-.94.341-1.155-3.175a3.334 3.334 0 1 1 2.53-4.42Z" clip-rule="evenodd"/>
+        </svg>
+      </a>
+      <a class="masthead__name" href="https://www.washingtonpost.com/">
+        <img src="assets/washington-post.svg" width="188" height="28" alt="The Washington Post">
+        <span>Democracy Dies in Darkness</span>
+      </a>
+      <div class="masthead__links">
+        <a class="masthead__data" href="data/beer-nation.json" download>Chart data</a>
+        <a class="masthead__sources" href="#sources">Sources</a>
+      </div>
+    </nav>
+  </header>
+  <main class="page" id="article" tabindex="-1">
+    <article>
+      <div class="lead column">
+        <a class="rubric" href="https://www.washingtonpost.com/style/seriously/">Seriously</a>
+        <h1>Beer Nation? The British Pint at Home and Away</h1>
+        <p class="article-deck">Decades of purchase data show how Britain’s taste for beer differs at home and away.</p>
+        <p class="publication-date">Publication date: <time datetime="2026-11-27">November 27, 2026</time></p>
+      </div>
+
+      <div class="hero column">
+        <img src="assets/Bar.jpg" alt="Beer taps and a pint of dark beer on a wooden pub counter" width="800" height="554" fetchpriority="high">
+      </div>
+
+      <div class="story column">
+        <p class="byline">By <strong>Auger Gérald</strong></p>
+        <p>Picture a British pub, and chances are there’s a pint on the bar. Look inside a British shopping basket, and the picture changes. Beer and lager still beat wine and champagne by volume, but they now account for less than half of the alcohol bought for home consumption.</p>
+
+        <section class="story-section" id="at-home" aria-labelledby="history-title">
+          <h2 id="history-title">At Home</h2>
+          <p>In 1992, beer and lager made up 56.6 percent of the volume of alcoholic drinks bought for home consumption in the United Kingdom. By 2024/25, that share had slipped to 47.0 percent, a drop of nearly 10 percentage points. The decline came in fits and starts. The share first dropped below half in 2007, then climbed above it in 2016/17 and again in 2020/21 and 2021/22.</p>
+          <p>In 2020/21, reported purchases of beer and lager for home rose from 359 to 460 milliliters per person per week, while purchases for consumption outside the home fell from 271 to 44 milliliters. The survey changed how it collected data during the pandemic, so the size of that swing should be read with care. The 50 percent line marks the point where beer and lager make up as much of the volume bought for home as all other alcoholic drinks combined. Use All to see how the other drinks compare.</p>
+          <div class="chart">
+            <div class="chart-heading">
+              <h3>Alcohol Purchases for Home Consumption</h3>
+              <p>Share of alcoholic drink volume purchased for home consumption (%).</p>
+            </div>
+            <div class="trend">
+              <canvas id="trend" role="img" aria-label="UK alcohol purchases by drink category from 1992 to 2024/25. The two buttons change which categories are shown."></canvas>
+            </div>
+            <ul class="trend-legend" id="trend-legend" aria-label="Chart legend"></ul>
+            <div class="trend-controls" role="group" aria-label="Drink categories to show">
+              <button type="button" id="show-beer" aria-pressed="true" aria-controls="trend">Beer &amp; Lager</button>
+              <button type="button" id="show-all" aria-pressed="false" aria-controls="trend">All</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="story-section" id="basket" aria-labelledby="basket-title">
+          <h2 id="basket-title">The Basket</h2>
+          <p>Wine and champagne together came to about 196 milliliters per person per week in 2024/25, ahead of the 177 milliliters bought in the survey’s lager and continental beers category. Add the 82 milliliters recorded separately as beer, and the two beer categories reach 259 milliliters. Cider and perry came to about 44 milliliters, and spirits to 31. Wine and champagne outsold either beer category on its own. Together, beer and lager accounted for more volume than any single category.</p>
+          <p>Switch to 1992 to compare the two periods, or expand the chart to separate the four other categories.</p>
+          <div class="chart">
+            <div class="chart-heading">
+              <h3>Drinks Bought for Home</h3>
+              <div class="basket-period">
+                <p>Milliliters per person per week</p>
+                <select id="basket-period" aria-label="Survey period" aria-controls="basket-chart basket-legend">
+                  <option value="2024/25" selected>2024/25</option>
+                  <option value="1992">1992</option>
+                </select>
+              </div>
+            </div>
+            <div class="trend basket-plot" id="basket-plot">
+              <canvas id="basket-chart" role="img" aria-label="Glass fills show the volumes of beer, lager and four other categories of alcohol bought for home consumption."></canvas>
+            </div>
+            <ul class="trend-legend" id="basket-legend" aria-label="Drink volumes in milliliters per person per week"></ul>
+            <div class="trend-controls">
+              <button type="button" id="toggle-basket" aria-controls="basket-plot" aria-expanded="false">Expand chart</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="story-section" id="away" aria-labelledby="away-title">
+          <h2 id="away-title">Away from Home</h2>
+          <p>Look beyond the shopping basket and the picture shifts again. Beer and lager made up 69.8 percent of the volume of alcoholic drinks bought for consumption away from home in 2024/25. That’s nearly 23 percentage points above their share of purchases for home. The survey covers settings beyond pubs. Use the buttons to highlight either setting across the 25 periods for which both sets of data are available.</p>
+          <div class="chart">
+            <div class="chart-heading">
+              <h3>At Home vs. Outside</h3>
+              <p>Share of alcoholic drink volume purchased in each setting (%)</p>
+            </div>
+            <div class="trend">
+              <canvas id="place-chart" role="img" aria-label="Comparison of four drink categories bought for home or outside consumption across 25 survey periods from 2001/02 to 2024/25. Lighter lines show the other setting."></canvas>
+            </div>
+            <ul class="trend-legend" id="place-legend" aria-label="Drink categories"></ul>
+            <div class="trend-controls" role="group" aria-label="Highlight a setting">
+              <button type="button" id="show-home" aria-pressed="true" aria-controls="place-chart">At home</button>
+              <button type="button" id="show-outside" aria-pressed="false" aria-controls="place-chart">Outside</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="story-section" aria-labelledby="conclusion-title">
+          <h2 id="conclusion-title">Conclusion</h2>
+          <p>The U.K. still has a claim to being a beer nation. Beer and lager made up 53.1 percent of the volume of alcoholic drinks bought in 2024/25. Their share was nearly 70 percent away from home and 47 percent at home. The pint still tells a familiar story when Britons go out. The weekly shop tells a more mixed one.</p>
+        </section>
+      </div>
+
+      <footer class="sources column" id="sources">
+        <h2>Sources</h2>
+        <p>The figures come from the U.K.’s Family Food survey and measure the volume of drinks purchased. The survey relies on household diaries, so purchases may be underreported.</p>
+        <ul>
+          <li><a href="https://www.gov.uk/government/statistical-data-sets/family-food-datasets">Defra Family Food Datasets</a></li>
+          <li><a href="data/beer-nation.json" download>Download the data for all three charts (JSON)</a></li>
+        </ul>
+      </footer>
+    </article>
+  </main>
+  <footer class="publication-footer">
+    <div class="publication-footer__inner">
+      <a class="publication-footer__logo" href="https://www.washingtonpost.com/">
+        <img src="assets/washington-post.svg" width="188" height="28" alt="The Washington Post" loading="lazy">
+      </a>
+      <p class="publication-footer__credit">Student data journalism project · SAÉ 303-2</p>
+    </div>
+  </footer>
+</body>
+</html>
